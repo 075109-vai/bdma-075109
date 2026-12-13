@@ -1,0 +1,121 @@
+{
+ "injected_defects": {
+  "members_missing_email": 12,
+  "members_duplicate_person": 4,
+  "books_year_as_string": 20,
+  "books_category_variants": 25,
+  "books_duplicate_isbn": 3,
+  "loans_duplicate_business_key": 30,
+  "loans_dates_ddmmyyyy": 18,
+  "loans_status_variants": 20,
+  "loans_negative_fee": 8,
+  "loans_return_before_loan": 10,
+  "loans_orphan_member": 12,
+  "loans_orphan_book": 8
+ },
+ "cleaning_log": [
+  {
+   "step": "members",
+   "issue": "missing email (field absent)",
+   "action": "set email=null explicitly (email optional by design; kept)",
+   "before": 12,
+   "after": 0
+  },
+  {
+   "step": "members",
+   "issue": "duplicate person (same name+email+joinDate+type)",
+   "action": "kept lowest _id, removed rest",
+   "before": 204,
+   "after": 200
+  },
+  {
+   "step": "books",
+   "issue": "publishYear stored as string",
+   "action": "cast to int",
+   "before": 20,
+   "after": 0
+  },
+  {
+   "step": "books",
+   "issue": "category spelling/case/abbreviation variants",
+   "action": "mapped to 8 canonical categories",
+   "before": 25,
+   "after": 0
+  },
+  {
+   "step": "books",
+   "issue": "duplicate ISBN",
+   "action": "kept record that has copies, removed duplicate",
+   "before": 303,
+   "after": 300
+  },
+  {
+   "step": "loans",
+   "issue": "dates in DD/MM/YYYY",
+   "action": "parsed all dates to real dates",
+   "before": 18,
+   "after": 0
+  },
+  {
+   "step": "loans",
+   "issue": "status case/whitespace variants",
+   "action": "trimmed + capitalised",
+   "before": 20,
+   "after": 0
+  },
+  {
+   "step": "loans",
+   "issue": "duplicate loan (memberId+copyId+loanDate)",
+   "action": "kept first _id, removed repeats",
+   "before": 2030,
+   "after": 2000
+  },
+  {
+   "step": "loans",
+   "issue": "broken reference to member",
+   "action": "moved to loans_rejected (true member unknown)",
+   "before": 12,
+   "after": 0
+  },
+  {
+   "step": "loans",
+   "issue": "broken reference to book/copy",
+   "action": "moved to loans_rejected",
+   "before": 8,
+   "after": 0
+  },
+  {
+   "step": "loans",
+   "issue": "returnDate earlier than loanDate",
+   "action": "moved to loans_rejected (true date unknown)",
+   "before": 10,
+   "after": 0
+  },
+  {
+   "step": "loans",
+   "issue": "lateFee negative / not equal 0.50 x days late",
+   "action": "recomputed from documented rule",
+   "before": 8,
+   "after": 0
+  },
+  {
+   "step": "loans",
+   "issue": "outlier: loan length > 60 days",
+   "action": "investigated: dates consistent, fee matches rule -> RETAINED",
+   "before": 5,
+   "after": 5
+  }
+ ],
+ "final_counts": {
+  "members": 200,
+  "books": 300,
+  "copies": 758,
+  "loans": 1970,
+  "loans_rejected": 30
+ },
+ "raw_counts": {
+  "members": 204,
+  "books": 303,
+  "loans": 2030
+ }
+}
