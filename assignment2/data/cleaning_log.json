@@ -1,0 +1,159 @@
+{
+ "injected_defects": {
+  "orders_duplicate_business_key": 40,
+  "orders_subtotal_not_items_sum": 20,
+  "orders_total_mismatch": 25,
+  "orders_zone_variants": 60,
+  "orders_status_variants": 40,
+  "orders_promo_lowercase": 50,
+  "orders_promo_empty_string": 80,
+  "orders_delivered_negative_minutes": 12,
+  "orders_delivered_missing_minutes": 8,
+  "orders_cancelled_with_minutes": 15,
+  "orders_orphan_customer": 15,
+  "orders_orphan_restaurant": 10,
+  "orders_time_ddmmyyyy": 30,
+  "orders_outside_period": 8,
+  "customers_segment_variants": 12,
+  "customers_duplicate_email": 5
+ },
+ "cleaning_log": [
+  {
+   "step": "customers",
+   "issue": "segment case/whitespace variants",
+   "action": "trimmed + capitalised (New, Regular, Premium)",
+   "before": 12,
+   "after": 0
+  },
+  {
+   "step": "customers",
+   "issue": "duplicate person (same e-mail)",
+   "action": "kept lowest _id, removed repeats",
+   "before": 305,
+   "after": 300
+  },
+  {
+   "step": "restaurants",
+   "issue": "all quality checks (types, duplicates, ranges)",
+   "action": "no issues found; none invented",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "orderTime in DD-MM-YYYY HH:MM text (rest ISO text)",
+   "action": "parsed all to real dates",
+   "before": 30,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "deliveryZone case/whitespace variants",
+   "action": "mapped to 6 canonical zones",
+   "before": 60,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "status case/whitespace variants",
+   "action": "trimmed + capitalised",
+   "before": 40,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "promoCode lower-case",
+   "action": "upper-cased to the 4 official codes",
+   "before": 50,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "promoCode empty string (means no promo)",
+   "action": "set to null",
+   "before": 80,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "duplicate order (customerId+restaurantId+orderTime)",
+   "action": "kept first _id, removed repeats",
+   "before": 6040,
+   "after": 6000
+  },
+  {
+   "step": "orders",
+   "issue": "order with non-existent customer",
+   "action": "moved to orders_rejected (true customer unknown)",
+   "before": 15,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "order with non-existent restaurant",
+   "action": "moved to orders_rejected",
+   "before": 10,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "orderTime outside the Jan-Jun 2025 scope (year 2027)",
+   "action": "moved to orders_rejected (true date unknown)",
+   "before": 8,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "delivered order with negative or missing actualMins",
+   "action": "moved to orders_rejected (delivery time cannot be guessed)",
+   "before": 20,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "cancelled order carrying a delivery time",
+   "action": "set actualMins to null (cancelled orders are not delivered)",
+   "before": 15,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "subtotal differs from sum of embedded items",
+   "action": "recomputed subtotal (and total) from items",
+   "before": 20,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "total differs from subtotal - discount + deliveryFee",
+   "action": "recomputed total",
+   "before": 25,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "discount negative or larger than the bill",
+   "action": "no issues found",
+   "before": 0,
+   "after": 0
+  },
+  {
+   "step": "orders",
+   "issue": "outlier: subtotal > 8000",
+   "action": "investigated: items (Party Platter x 20-30) and totals consistent -> RETAINED",
+   "before": 8,
+   "after": 8
+  }
+ ],
+ "raw_counts": {
+  "customers": 305,
+  "restaurants": 40,
+  "orders": 6040
+ },
+ "final_counts": {
+  "customers": 300,
+  "restaurants": 40,
+  "orders": 5947,
+  "orders_rejected": 53
+ }
+}

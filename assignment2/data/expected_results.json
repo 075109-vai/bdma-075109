@@ -1,0 +1,201 @@
+{
+ "Q1_overall_late_rate": [
+  {
+   "delivered": 5627,
+   "late": 1256,
+   "lateRatePct": 22.3
+  }
+ ],
+ "Q2_late_rate_by_zone": [
+  {
+   "delivered": 343,
+   "late": 107,
+   "zone": "Airport",
+   "lateRatePct": 31.2
+  },
+  {
+   "delivered": 1102,
+   "late": 288,
+   "zone": "East",
+   "lateRatePct": 26.1
+  },
+  {
+   "delivered": 1106,
+   "late": 279,
+   "zone": "West",
+   "lateRatePct": 25.2
+  },
+  {
+   "delivered": 779,
+   "late": 158,
+   "zone": "Central",
+   "lateRatePct": 20.3
+  },
+  {
+   "delivered": 1275,
+   "late": 242,
+   "zone": "North",
+   "lateRatePct": 19.0
+  },
+  {
+   "delivered": 1022,
+   "late": 182,
+   "zone": "South",
+   "lateRatePct": 17.8
+  }
+ ],
+ "Q3_late_rate_by_time_slot": [
+  {
+   "delivered": 789,
+   "late": 119,
+   "slot": "1 Breakfast 06-10",
+   "lateRatePct": 15.1
+  },
+  {
+   "delivered": 1673,
+   "late": 342,
+   "slot": "2 Lunch 11-14",
+   "lateRatePct": 20.4
+  },
+  {
+   "delivered": 1027,
+   "late": 159,
+   "slot": "3 Snack 15-18",
+   "lateRatePct": 15.5
+  },
+  {
+   "delivered": 1929,
+   "late": 597,
+   "slot": "4 Dinner 19-22",
+   "lateRatePct": 30.9
+  },
+  {
+   "delivered": 209,
+   "late": 39,
+   "slot": "5 Late night 23-05",
+   "lateRatePct": 18.7
+  }
+ ],
+ "Q4_zone_slot_hotspots_min40": [
+  {
+   "delivered": 116,
+   "late": 47,
+   "zone": "Airport",
+   "slot": "4 Dinner 19-22",
+   "lateRatePct": 40.5,
+   "avgMinsOverPromise": 12.6
+  },
+  {
+   "delivered": 367,
+   "late": 139,
+   "zone": "East",
+   "slot": "4 Dinner 19-22",
+   "lateRatePct": 37.9,
+   "avgMinsOverPromise": 11.8
+  },
+  {
+   "delivered": 378,
+   "late": 127,
+   "zone": "West",
+   "slot": "4 Dinner 19-22",
+   "lateRatePct": 33.6,
+   "avgMinsOverPromise": 12.8
+  },
+  {
+   "delivered": 102,
+   "late": 31,
+   "zone": "Airport",
+   "slot": "2 Lunch 11-14",
+   "lateRatePct": 30.4,
+   "avgMinsOverPromise": 13.8
+  },
+  {
+   "delivered": 260,
+   "late": 75,
+   "zone": "Central",
+   "slot": "4 Dinner 19-22",
+   "lateRatePct": 28.8,
+   "avgMinsOverPromise": 13.1
+  }
+ ],
+ "Q5_reconcile_delivered_by_zone": [
+  {
+   "sumOfZoneCounts": 5627,
+   "zones": 6
+  }
+ ],
+ "Q6_promo_scorecard": [
+  {
+   "orders": 3955,
+   "promo": "NO PROMO",
+   "cancelRatePct": 5.2,
+   "avgBasket": 796.9,
+   "discountPctOfBasket": 0.0,
+   "netRevenuePerDelivered": 796.9,
+   "netRevenuePerOrderPlaced": 755.7
+  },
+  {
+   "orders": 472,
+   "promo": "FLAT100",
+   "cancelRatePct": 10.0,
+   "avgBasket": 901.7,
+   "discountPctOfBasket": 11.1,
+   "netRevenuePerDelivered": 801.7,
+   "netRevenuePerOrderPlaced": 721.9
+  },
+  {
+   "orders": 447,
+   "promo": "FREEDEL",
+   "cancelRatePct": 3.4,
+   "avgBasket": 736.6,
+   "discountPctOfBasket": 3.3,
+   "netRevenuePerDelivered": 712.2,
+   "netRevenuePerOrderPlaced": 688.3
+  },
+  {
+   "orders": 578,
+   "promo": "SAVE20",
+   "cancelRatePct": 5.4,
+   "avgBasket": 775.4,
+   "discountPctOfBasket": 9.4,
+   "netRevenuePerDelivered": 702.5,
+   "netRevenuePerOrderPlaced": 664.8
+  },
+  {
+   "orders": 495,
+   "promo": "WELCOME50",
+   "cancelRatePct": 4.6,
+   "avgBasket": 764.7,
+   "discountPctOfBasket": 12.8,
+   "netRevenuePerDelivered": 666.8,
+   "netRevenuePerOrderPlaced": 635.8
+  }
+ ],
+ "Q7_promo_use_by_segment": [
+  {
+   "orders": 1930,
+   "withPromo": 666,
+   "segment": "New",
+   "promoSharePct": 34.5
+  },
+  {
+   "orders": 995,
+   "withPromo": 321,
+   "segment": "Premium",
+   "promoSharePct": 32.3
+  },
+  {
+   "orders": 3022,
+   "withPromo": 1005,
+   "segment": "Regular",
+   "promoSharePct": 33.3
+  }
+ ],
+ "Q8_reconcile_promo_totals": [
+  {
+   "delivered": 5627,
+   "sumSubtotal": 4475490,
+   "sumDiscount": 139139
+  }
+ ]
+}
